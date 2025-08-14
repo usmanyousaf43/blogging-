@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendBola - Technology News & Insights</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Your premier destination for cutting-edge technology news, gaming reviews, app insights, AI tools, and software development updates.">
+    <meta name="keywords" content="technology news, gaming, apps, AI tools, software, tech reviews">
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="pulse-logo">⚡</div>
+            <p class="loading-text">Loading TrendBola...</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    TrendBola
+                </a>
+                <!-- Updated navigation with new categories, removed Contact -->
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="#" class="nav-link" data-category="Tech News">Tech News</a></li>
+                    <li><a href="#" class="nav-link" data-category="Gaming">Gaming</a></li>
+                    <li><a href="#" class="nav-link" data-category="Apps">Apps</a></li>
+                    <li><a href="#" class="nav-link" data-category="AI Tools">AI Tools</a></li>
+                    <li><a href="#" class="nav-link" data-category="Software">Software</a></li>
+                    <li><a href="#" class="nav-link">About</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search articles...">
+                        <button class="search-btn" aria-label="Search">🔍</button>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Made slider full-width by removing container wrapper -->
+    <section class="hero-slider full-width">
+        <div class="slider-container">
+            <div class="slides" id="slides"></div>
+            <button class="slider-btn prev-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+            <button class="slider-btn next-btn" id="nextBtn" aria-label="Next slide">›</button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Added breaking news section for more content -->
+        <section class="breaking-news">
+            <h2 class="section-title">🔥 Breaking News</h2>
+            <div class="breaking-news-ticker">
+                <div class="ticker-content">
+                    <span class="ticker-item">Apple announces revolutionary AR glasses for 2025</span>
+                    <span class="ticker-item">Quantum computing breakthrough achieved by IBM</span>
+                    <span class="ticker-item">New AI model surpasses GPT-4 in coding tasks</span>
+                    <span class="ticker-item">Gaming industry reaches $200 billion milestone</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-nav">
+            <h2 class="section-title">Explore Categories</h2>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">
+                Discover content tailored to your interests
+            </p>
+            <div class="category-grid">
+                <a href="#" class="category-card" data-category="Tech News">
+                    <span class="category-icon">📱</span>
+                    <h3 class="category-title">Tech News</h3>
+                    <p class="category-description">Latest technology updates and innovations</p>
+                    <span class="category-count">25+ Articles</span>
+                </a>
+                <a href="#" class="category-card" data-category="Gaming">
+                    <span class="category-icon">🎮</span>
+                    <h3 class="category-title">Gaming</h3>
+                    <p class="category-description">Gaming reviews, news & industry insights</p>
+                    <span class="category-count">18+ Articles</span>
+                </a>
+                <a href="#" class="category-card" data-category="Apps">
+                    <span class="category-icon">📲</span>
+                    <h3 class="category-title">Apps</h3>
+                    <p class="category-description">Mobile & web application reviews</p>
+                    <span class="category-count">22+ Articles</span>
+                </a>
+                <a href="#" class="category-card" data-category="AI Tools">
+                    <span class="category-icon">🤖</span>
+                    <h3 class="category-title">AI Tools</h3>
+                    <p class="category-description">Artificial intelligence innovations & tools</p>
+                    <span class="category-count">15+ Articles</span>
+                </a>
+                <a href="#" class="category-card" data-category="Software">
+                    <span class="category-icon">💻</span>
+                    <h3 class="category-title">Software</h3>
+                    <p class="category-description">Development tools & productivity software</p>
+                    <span class="category-count">20+ Articles</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Added editor's picks section -->
+        <section class="editors-picks">
+            <h2 class="section-title">✨ Editor's Picks</h2>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">
+                Handpicked by our editorial team for exceptional quality and insights
+            </p>
+            <div class="editors-grid" id="editorsPicks"></div>
+        </section>
+
+        <section class="featured-section">
+            <h2 class="section-title">🌟 Featured Stories</h2>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">
+                In-depth articles covering the most important tech developments
+            </p>
+            <div class="posts-grid" id="featuredPosts"></div>
+        </section>
+
+        <section class="latest-section">
+            <h2 class="section-title">📰 Latest Updates</h2>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">
+                Stay current with the newest developments in technology
+            </p>
+            <div class="posts-grid" id="latestPosts"></div>
+            <!-- Added load more button -->
+            <div class="text-center" style="margin-top: 2rem;">
+                <button class="load-more-btn" id="loadMoreBtn">Load More Articles</button>
+            </div>
+        </section>
+
+        <section class="trending-section">
+            <h2 class="section-title">🔥 Trending Now</h2>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">
+                Most popular articles this week across all categories
+            </p>
+            <div class="posts-grid" id="trendingPosts"></div>
+        </section>
+
+        <!-- Added newsletter signup section -->
+        <section class="newsletter-section">
+            <div class="newsletter-container">
+                <h2 class="newsletter-title">📧 Stay in the Loop</h2>
+                <p class="newsletter-description">
+                    Get the latest tech news, reviews, and insights delivered straight to your inbox. 
+                    Join over 50,000 tech enthusiasts who trust TrendBola for their daily dose of technology.
+                </p>
+                <form class="newsletter-form-main" id="mainNewsletterForm">
+                    <div class="input-group-main">
+                        <input type="email" class="newsletter-input-main" placeholder="Enter your email address" required>
+                        <button type="submit" class="newsletter-btn-main">Subscribe Now</button>
+                    </div>
+                    <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
+                </form>
+            </div>
+        </section>
+
+        <section class="category-posts hidden" id="categoryPostsSection">
+            <h2 class="section-title" id="categoryTitle"></h2>
+            <a href="#" class="back-btn" id="backBtn">← Back to Home</a>
+            <div class="posts-grid" id="categoryPosts"></div>
+        </section>
+    </main>
+
+    <!-- Completely redesigned footer with more sections and better organization -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-grid">
+                <div class="footer-section footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        TrendBola
+                    </a>
+                    <p class="footer-description">
+                        Your premier destination for cutting-edge technology news, insights, and innovations. 
+                        We bring you the latest developments in tech, gaming, apps, AI, and software to keep you ahead of the curve.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <span class="social-icon">🐦</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <span class="social-icon">💼</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <span class="social-icon">📘</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <span class="social-icon">📺</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <span class="social-icon">📷</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-category="Tech News">Tech News</a></li>
+                        <li><a href="#" class="footer-link" data-category="Gaming">Gaming</a></li>
+                        <li><a href="#" class="footer-link" data-category="Apps">Apps</a></li>
+                        <li><a href="#" class="footer-link" data-category="AI Tools">AI Tools</a></li>
+                        <li><a href="#" class="footer-link" data-category="Software">Software</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Our Team</a></li>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Contact</a></li>
+                        <li><a href="#" class="footer-link">Advertise</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Editorial Policy</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Cookie Policy</a></li>
+                        <li><a href="#" class="footer-link">RSS Feed</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p class="newsletter-description">
+                        Get weekly updates on the latest tech trends and innovations.
+                    </p>
+                    <form class="newsletter-form" id="footerNewsletterForm">
+                        <div class="input-group">
+                            <input type="email" class="newsletter-input" placeholder="Your email" required>
+                            <button type="submit" class="newsletter-btn">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Subscribers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1M+</span>
+                            <span class="stat-label">Monthly Readers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <div class="footer-bottom-left">
+                    <p>© 2025 TrendBola. All rights reserved.</p>
+                    <p>Crafted with ⚡ for tech enthusiasts worldwide</p>
+                </div>
+                <div class="footer-bottom-right">
+                    <div class="footer-badges">
+                        <span class="badge">🏆 Best Tech Blog 2024</span>
+                        <span class="badge">⭐ 4.9/5 Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
